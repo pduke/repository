@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Paul Duke">
+  <title>The Intelligent PC Front Panel — Paul Duke</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="assets/front-panel.css">
+</head>
+<body>
+<main>
+  <p><a href="../index.html">&larr; Back to Repository</a></p>
+  <h1>The Intelligent PC Front Panel</h1>
+  <p class="subtitle">Having a little fun with two LEDs, an Arduino Nano and Python</p>
+  <p class="byline"><strong>Paul Duke</strong> — January–March 2015</p>
+
+  <p>In 2015 I wanted to learn how to write a graphical application in Python and needed a little project to go along with it. The two LEDs on the front of my desktop computer seemed like as good a place to start as any. There was nothing wrong with them, but I thought I could make them a lot more interesting.</p>
+  <p>Instead of the conventional power and disk activity LEDs, I installed two RGB LEDs and put an Arduino Nano in charge of them. Now I could have just about any color I wanted, make the power indicator behave differently depending on the state of the computer, and change it all from a graphical application without recompiling the firmware.</p>
+
+  <h2>Learning Python and GTK</h2>
+  <p>I used Glade to design the interface and Python 3 with GTK to bring it to life. I wanted all the settings accessible from one window. There are independent color selections for disk activity and the three power states: running, standby, and shut down with power still available. Each of the three power states can have its own solid, blinking or pulsing indication.</p>
+  <div class="figure-grid">
+    <figure class="article-figure">
+      <img src="assets/front-panel-gui.webp" alt="Original Front Panel LEDs configuration window">
+      <figcaption>The configuration utility, February 2015.</figcaption>
+    </figure>
+    <figure class="article-figure">
+      <img src="assets/front-panel-color-picker.webp" alt="GTK color selection dialog for the standby indicator">
+      <figcaption>Selecting a color for standby.</figcaption>
+    </figure>
+  </div>
+  <p>The high and low intervals, rise and fall times, and upper and lower brightness limits are all adjustable. This lets me do things like keep the running indicator at a comfortable brightness, have it gently pulse in standby, and use a distinctly different color and blink pattern when the computer is shut down.</p>
+  <p>The Python application scans the serial ports to locate the controller and communicates with it over USB. A small bidirectional command protocol lets the application read the current configuration, send new settings, and save or retrieve the configuration in EEPROM. I can experiment with the settings before deciding to make them permanent.</p>
+
+  <h2>Six PWM Channels and Two LEDs</h2>
+  <p>The ATmega328P on the Nano has six hardware PWM outputs, exactly enough to independently control the red, green and blue elements of both LEDs. The firmware monitors the computer's power and standby signals and uses a pin-change interrupt to respond to disk activity.</p>
+  <p>One of the more interesting details was getting the colors and brightness transitions to look right. Simply changing the PWM duty cycle linearly doesn't produce a corresponding linear change in apparent brightness. I generated three separate 256-entry gamma correction tables, one for each color, with different curves and maximum output levels. The tables are stored in program memory and used by the firmware when calculating the LED outputs.</p>
+  <p>It was a rather elaborate way to drive two little LEDs, but that was part of the fun. It gave me a chance to work with the hardware timers and PWM, experiment with color and brightness, and learn a new approach to developing desktop software at the same time.</p>
+
+  <figure class="article-figure tower-figure">
+    <img src="assets/front-panel-pc-interior.webp" alt="Original computer tower interior showing the Arduino Nano controller and wiring">
+    <figcaption>The Nano controller mounted inside the computer case.</figcaption>
+  </figure>
+
+  <h2>Still Working Eleven Years Later</h2>
+  <p>The computer case is an old one, and the hardware inside it has been replaced more than once over the years. It is now my shop computer. As I write this in November 2026, the little front-panel controller is still in there doing its job.</p>
+  <p>I haven't even had the Python configuration utility installed on the shop computer for years. Once the settings were saved in EEPROM, the controller had everything it needed to operate independently. It doesn't depend on a Linux background process or an application starting up when the computer boots.</p>
+  <p>Not bad for a little project I started just to have something to do and learn a bit of Python.</p>
+
+  <h2>Project Files</h2>
+  <p>The recovered archive contains the original Arduino firmware, Python application, Glade interface, development versions, supporting files and photographs. The original project files have been preserved as recovered; the application has not been retested on a modern Linux installation for this article.</p>
+  <p><strong><a href="downloads/front-panel.zip" download>Download front-panel.zip</a></strong></p>
+
+  <footer>
+    <p><em>Paul Duke — November 2026</em></p>
+    <p><a href="../index.html">&larr; Back to Repository</a></p>
+  </footer>
+</main>
+</body>
+</html>

@@ -2,11 +2,56 @@
    Omit any declaration to use the shared default. */
 
 body {
-    --background-dim: 0.7;
+    --background-dim: 0.45;
     --background-image: url('index.webp');
 }
 
 /* Keep the candle visible when cropping its widescreen thumbnail. */
 .thumbnail-link[href="attiny10-candle/attiny10-candle.html"] img {
     object-position: right center;
+}
+
+/* Personal calling card beside the repository heading. */
+.repository-header {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+.repository-heading {
+    flex: 1 1 0;
+    min-width: 0;
+}
+.repository-header .calling-card {
+    display: block;
+    flex: 0 0 auto;
+    width: 29%;
+    max-width: 280px;
+    height: auto;
+
+}
+@media (max-width: 700px) {
+    .repository-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+    .repository-header .calling-card { width: 65%; max-width: 280px; }
+}
+
+.repository-header .calling-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    box-shadow: 0 3px 12px rgba(0,0,0,.30);
+}
+.repository-header .calling-card:hover img,
+.repository-header .calling-card:focus-visible img {
+    outline: 1px solid #b4edf2;
+    outline-offset: 3px;
+}
+
+/* Subdue the calling card until hovered or keyboard-focused. */
+.repository-header .calling-card img {
+    filter: brightness(0.65);
+    transition: filter 180ms ease;
+}
+.repository-header .calling-card:hover img,
+.repository-header .calling-card:focus-visible img {
+    filter: brightness(1.0);
 }

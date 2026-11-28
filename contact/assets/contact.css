@@ -1,0 +1,21 @@
+body {
+    --background-image: url('../contact/assets/contact.webp');
+    --background-dim: 0.15;
+}
+.contact-page { text-align: center; }
+.contact-page .back-link { text-align: left; }
+.contact-card {
+    display: block;
+    width: 100%;
+    max-width: 720px;
+    height: auto;
+    margin: 28px auto 32px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.4);
+}
+.facebook-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: bold;
+}
+.facebook-link svg { flex-shrink: 0; }
