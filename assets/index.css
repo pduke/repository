@@ -55,3 +55,7 @@ body {
 .repository-header .calling-card:focus-visible img {
     filter: brightness(1.0);
 }
+/* Keep the phone visible in the JAC thumbnail */
+.thumbnail-link[href="jac/jac.html"] img {
+    object-position: right center;
+}

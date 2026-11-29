@@ -1,0 +1,272 @@
+WEBVTT
+
+00:00.000 --> 00:11.360
+Okay, so here's my little device that I want to control remotely.
+
+00:11.360 --> 00:16.880
+And it's nothing but an ATMega328 and a couple of diodes.
+
+00:16.880 --> 00:19.480
+I've got a reset button.
+
+00:19.480 --> 00:22.840
+Here's a voltage divider and a crystal.
+
+00:22.840 --> 00:27.800
+Okay, so, and this one is just battery powered.
+
+00:28.800 --> 00:30.800
+It makes it very easy.
+
+00:30.800 --> 00:40.800
+Now here's the Bluetooth module that I got this off of eBay for about $8.
+
+00:40.800 --> 00:42.800
+Pretty simple thing.
+
+00:42.800 --> 00:51.800
+So I've already configured this and I'll just put it in my device like that.
+
+00:51.800 --> 01:05.800
+Now one thing that's important is to use a voltage divider here on the transmit pin off of the ATMega.
+
+01:05.800 --> 01:20.800
+You want to have a voltage divider so that you only have about 3.3 volts over here or less on this pin, on the RXD pin, on the Bluetooth module.
+
+01:20.800 --> 01:33.800
+And if you don't do this, it'll work for a while, but eventually that 5 volts, a 5 volt signal over here will burn out the port on the Bluetooth module and it won't work anymore.
+
+01:33.800 --> 01:37.800
+Okay, so that's actually running it.
+
+01:37.800 --> 01:38.800
+Just one more thing.
+
+01:38.800 --> 01:39.800
+See how that's blinking?
+
+01:39.800 --> 01:43.800
+That says that the Bluetooth module is waiting for a connection.
+
+01:43.800 --> 01:46.800
+Okay, so let's give it a connection.
+
+01:47.800 --> 01:51.800
+Now here's my cell phone.
+
+01:55.800 --> 01:56.800
+Let's see.
+
+01:56.800 --> 01:58.800
+Here, I'm going to zoom in a little bit.
+
+02:01.800 --> 02:02.800
+Okay, here we go.
+
+02:02.800 --> 02:03.800
+This is Jack.
+
+02:05.800 --> 02:06.800
+Start it up.
+
+02:17.800 --> 02:22.800
+Oh, get that centered.
+
+02:25.800 --> 02:26.800
+Okay.
+
+02:29.800 --> 02:30.800
+Here we go.
+
+02:32.800 --> 02:42.800
+Okay, so here it remembers the ID and the name of the last Bluetooth module I've connected to.
+
+02:42.800 --> 02:44.800
+So this one is called Jack Blinker.
+
+02:45.800 --> 02:49.800
+And I can tell it just connected startup instead of coming to this screen.
+
+02:49.800 --> 02:55.800
+And also we can log the JSON data that goes back and forth, which is very handy for debugging.
+
+02:55.800 --> 03:03.800
+And if you have a new device for the first time, you'll have to select your device.
+
+03:03.800 --> 03:06.800
+And here it lists the ones that are already paired.
+
+03:06.800 --> 03:10.800
+If I have a new device, I'll scan for it, find it, and it'll pair.
+
+03:10.800 --> 03:13.800
+Okay, so I'll just do a connect.
+
+03:15.800 --> 03:20.800
+And there we have it.
+
+03:20.800 --> 03:22.800
+I'll turn it on.
+
+03:25.800 --> 03:27.800
+And then this is just a little demo program.
+
+03:28.800 --> 03:30.800
+Change the color of the LED.
+
+03:32.800 --> 03:33.800
+Blue.
+
+03:34.800 --> 03:35.800
+I like them all.
+
+03:36.800 --> 03:40.800
+I can change the rate that it blinks at.
+
+03:44.800 --> 03:52.800
+Or we can turn off the blink and just go with the solid LED.
+
+03:55.800 --> 04:05.800
+Okay, I can either, I can set the rate either by using the slider or I can come up here and just key it in.
+
+04:08.800 --> 04:10.800
+There it goes.
+
+04:11.800 --> 04:15.800
+And then down here, the configuration is saved in EEPROM.
+
+04:15.800 --> 04:23.800
+So whenever the chip resets, which I can do right now, it'll reload the last saved configuration.
+
+04:24.800 --> 04:27.800
+So there it is, back where it was when we started up.
+
+04:27.800 --> 04:34.800
+Now I can save that and then turn it off, set a different rate, set a different color.
+
+04:35.800 --> 04:40.800
+And when I reset, it'll reload, come back on.
+
+04:40.800 --> 04:45.800
+Likewise, I can do the same thing by just hitting the load.
+
+04:45.800 --> 04:49.800
+And of course, I like to save it with it turned off since I'm on batteries.
+
+04:49.800 --> 04:53.800
+So that any time I reset, it comes back up.
+
+04:53.800 --> 05:00.800
+Okay, one other thing I want to show you here is that on this screen, see that little message?
+
+05:00.800 --> 05:06.800
+That's called a toast message and that's actually sent by the AVR.
+
+05:06.800 --> 05:11.800
+Okay, now, the JSON data is pretty interesting.
+
+05:11.800 --> 05:15.800
+This is left over from the last time, so I'll just clear it.
+
+05:15.800 --> 05:17.800
+We'll go back.
+
+05:17.800 --> 05:20.800
+We'll turn the device on and we'll see.
+
+05:20.800 --> 05:22.800
+That's a real simple function.
+
+05:22.800 --> 05:35.800
+Just the program Jack sends this JSON object to the chip and the object, of course, has the program in it to parse it and take the action.
+
+05:35.800 --> 05:37.800
+Clear.
+
+05:37.800 --> 05:46.800
+Now, drawing the screen, which it does every time it loads, is a little, or is a lot more going on there.
+
+05:46.800 --> 05:48.800
+You can see this is what it takes.
+
+05:48.800 --> 06:03.800
+This is what the chip sends, the AT mega sends over Bluetooth to the JSON automation console or Jack to draw the screens.
+
+06:03.800 --> 06:05.800
+Draw the screen.
+
+06:05.800 --> 06:14.800
+And then the other thing that's worthwhile to look at here is that the slider, notice it changes the number.
+
+06:14.800 --> 06:17.800
+That is a lot of stuff going on to move that slider.
+
+06:17.800 --> 06:21.800
+Basically, every time you move it, it sends a new position.
+
+06:21.800 --> 06:26.800
+The chip sets that position on the rate, blink rate, and then sends it back.
+
+06:26.800 --> 06:31.800
+Sends back this message to update the edit text box.
+
+06:31.800 --> 06:34.800
+Then it all happens very quickly.
+
+06:34.800 --> 06:38.800
+And one more thing that's kind of handy here.
+
+06:38.800 --> 06:40.800
+Load it.
+
+06:40.800 --> 06:45.800
+If you decide for some reason you want to get this on another computer,
+
+06:45.800 --> 06:50.800
+or maybe you want to email it to me because something's not working,
+
+06:50.800 --> 06:55.800
+just hit share, and then you can use your email client, whatever it is.
+
+06:55.800 --> 07:00.800
+Mine is Gmail, so I could just easily Gmail that to myself or anyone else.
+
+07:00.800 --> 07:03.800
+And that's pretty handy.
+
+07:03.800 --> 07:07.800
+Now, let's get rid of it.
+
+07:07.800 --> 07:10.800
+After you get things working, you don't have to log the data.
+
+07:10.800 --> 07:14.800
+And as a matter of fact, you don't want to continuously log that JSON data
+
+07:14.800 --> 07:19.800
+because as that log file grows, it takes longer to load and longer to save.
+
+07:19.800 --> 07:24.800
+And it does save it when you shut down and it loads it when you start up.
+
+07:24.800 --> 07:29.800
+So one final thing is if you hit the menu button on your phone,
+
+07:29.800 --> 07:36.800
+there's only one menu item called jacktest.csource, just like that.
+
+07:36.800 --> 07:43.800
+This way you can email yourself the zip file, or a zip file,
+
+07:43.800 --> 07:48.800
+that has all of the source code in it as well as the make file.
+
+07:48.800 --> 07:54.800
+It's all zipped up, ready to go, as far as what I used to build it.
+
+07:54.800 --> 07:57.800
+And that's it.
+
+07:57.800 --> 08:00.800
+Hope you enjoy it.
+

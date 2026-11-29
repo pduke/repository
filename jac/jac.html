@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="author" content="Paul Duke"><title>JAC — The JSON Automation Console — Paul Duke</title><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="assets/jac.css"></head><body><main>
+<p><a href="../index.html">&larr; Back to Repository</a></p>
+<h1>JAC — The JSON Automation Console</h1>
+<p class="subtitle">Putting a graphical smartphone interface under microcontroller control.</p>
+<p class="byline"><strong>Paul Duke</strong> — 2012–2013</p>
+<h2>The Idea</h2>
+<p>While experimenting with AVR microcontrollers and Bluetooth communications, I got interested in using my Android smartphone as a remote control and display for my electronic projects.</p>
+<p>The smartphone already had nearly everything I could want in a user interface: a color touchscreen, buttons, switches, sliders, editable text fields, wireless communications, and a rechargeable battery. Why not take advantage of all that rather than build a dedicated control panel for every project?</p>
+<p>The problem was that developing a separate Android application for every little microcontroller project was considerably more work than I wanted to undertake.</p>
+<p>What I really wanted was a general-purpose Android application that would allow the microcontroller itself to define and manage the user interface.</p>
+<p>And so began the JSON Automation Console, or JAC.</p>
+<h2>Getting Started</h2>
+<p>My initial experiments involved a small AVR breadboard project equipped with an inexpensive Bluetooth serial module. Using an Android terminal application, I could establish a wireless serial connection to the AVR and issue commands directly from my phone.</p>
+<p>I developed a general-purpose command processor in C that handled command recognition, abbreviations, parameters, validation, and responses. It worked quite well, but typing commands into a terminal wasn't quite what I had in mind.</p>
+<p>I wanted switches, buttons, sliders, and other graphical controls without having to write another Android application.</p>
+<p>The solution was to develop a reusable graphical console and a communications protocol that would allow the AVR to tell the console what to display and what to do.</p>
+<h2>Turning Things Around</h2>
+<p>The fundamental difference between JAC and a conventional remote-control application was where the application actually resided.</p>
+<p>Rather than programming the smartphone to control a particular electronic device, I programmed the electronic device to control the smartphone's application interface.</p>
+<p>The Android application had no advance knowledge of what kind of device it was connecting to. It didn't know whether it was controlling an LED, monitoring a temperature sensor, or operating some piece of machinery.</p>
+<p>The microcontroller supplied that information after establishing a connection.</p>
+<p>It could create controls, assign identifiers, arrange the screen, display information, update values, and receive notification of user actions.</p>
+<p>All the application-specific logic remained in the microcontroller.</p>
+<p><strong>One Android application. Any number of microcontroller projects.</strong></p>
+<h2>The Communications Protocol</h2>
+<p>I selected JSON (JavaScript Object Notation) as the communications format because it was relatively straightforward to generate and parse in C, and because the messages were easily understood by a human.</p>
+<p>Communication was bidirectional over a Bluetooth serial connection.</p>
+<p>For example, the microcontroller could instruct JAC to create a switch by transmitting a JSON object such as:</p>
+<pre><code>{
+  "EXE": "ADDSWITCH",
+  "ID": "1",
+  "TEXT": "",
+  "GRAVITY": "RIGHT",
+  "WEIGHT": "0.0",
+  "SIZE": "LARGE",
+  "STATE": "OFF"
+}</code></pre>
+<p>When the user turned that switch on, JAC would return a message identifying the control and its new state:</p>
+<pre><code>{
+  "EXE": "ACTION",
+  "ID": "1",
+  "STATE": "ON"
+}</code></pre>
+<p>The microcontroller would receive the message, determine what action was appropriate, and execute it.</p>
+<p>It could also modify existing controls without reconstructing the entire screen.</p>
+<p>The protocol supported a variety of interface elements, including:</p>
+<ul><li>Text and labels</li><li>Buttons and switches</li><li>Checkboxes and radio buttons</li><li>Editable text fields</li><li>Sliders</li><li>Selection lists</li><li>Spacing, alignment, and divider lines</li><li>Android toast notifications</li></ul>
+<p>Each application could construct an interface appropriate to its own requirements.</p>
+<p>The JSON examples above are formatted for readability. During operation, the messages were transmitted as compact individual JSON objects.</p>
+<h2>The Android Application</h2>
+<p>JAC was developed using the Eclipse Android development environment and a combination of Java and native C code.</p>
+<p>The Android application provided three principal tabs:</p>
+<p><strong>Application</strong> — The graphical interface constructed and managed by the connected microcontroller.</p>
+<p><strong>JSON</strong> — An optional communications log showing the JSON messages exchanged between the smartphone and the microcontroller.</p>
+<p><strong>Configuration</strong> — Bluetooth device selection, connection management, automatic connection on startup, and logging options.</p>
+<p>Only the application tab was dynamically constructed by the AVR. The configuration and communications tabs were permanent components of JAC.</p>
+<p>The communications log was particularly useful during development. Instead of guessing what was going wrong, I could examine the actual messages being transmitted in both directions. The log could also be shared through Android's email and sharing facilities for examination on another computer.</p>
+<p>Once an application was working properly, logging could be disabled.</p>
+<h2>The Demonstration Hardware</h2>
+<p>The original demonstration was deliberately simple.</p>
+<p>It consisted of a battery-powered ATmega328 microcontroller on a small prototype board, a crystal, a reset button, LEDs, and a small Bluetooth serial module purchased on eBay for about eight dollars.</p>
+<p>There was no dedicated display, keypad, or elaborate control panel.</p>
+<p>The smartphone supplied the graphical user interface.</p>
+<p>The ATmega328P had just 32 KB of program memory and 2 KB of RAM. That was sufficient to run the demonstration application, handle Bluetooth serial communications, parse incoming JSON messages, generate the graphical interface, and maintain its operating configuration in EEPROM.</p>
+<p>Keeping the memory requirements under control was an interesting part of the development. Constant strings were stored in program flash, serial communications were interrupt-driven, and outgoing JSON messages could be assembled and transmitted incrementally.</p>
+<p>All of the AVR software was written in C.</p>
+<h2>The Original Demonstration — March 2013</h2>
+<p>Fortunately, I recorded a demonstration of JAC while I was developing it in 2013. The original video survived the intervening years and was recovered along with the source code.</p>
+<p>Rather than attempt to recreate the demonstration today, here it is as it was originally recorded.</p>
+<p><figure class="article-figure jac-video"><video controls preload="metadata" playsinline poster="assets/jac-video-poster.webp"><source src="downloads/JAC_demo_web.mp4" type="video/mp4"><track kind="captions" src="downloads/JAC_demo_web.vtt" srclang="en" label="English">Your browser does not support embedded video.</video><figcaption>The original JAC demonstration, March 2013. <a href="downloads/JAC_demo_web.mp4" download>Download video (30.9 MB)</a>.</figcaption></figure></p>
+<p>The demonstration shows the entire process, from connecting the Bluetooth module to constructing and operating the graphical interface.</p>
+<p>The application allows the user to turn the LEDs on and off, select colors, enable or disable blinking, adjust the blink rate, and save or restore the configuration in EEPROM.</p>
+<p>One particularly interesting detail is the interaction between the blink-rate slider and its numerical display.</p>
+<p>When the slider is moved, JAC sends its new position to the AVR. The AVR adjusts the blink rate and sends a message back to JAC instructing it to update the numerical display.</p>
+<p>The relationship between those two controls is not programmed into the Android application. It is entirely managed by the microcontroller.</p>
+<p>Although this is a simple demonstration, it illustrates the underlying concept quite well.</p>
+<h2>Beyond Blinking LEDs</h2>
+<p>The LEDs were merely a convenient way to demonstrate the capabilities of JAC. The real potential was in developing more practical applications without undertaking additional Android programming.</p>
+<p>Among the recovered AVR projects was another application called Bluetooth Thermostat.</p>
+<p>This project incorporated a DHT22 temperature and humidity sensor, a DS3232 real-time clock, and my previously developed <a href="../nerdkits-i2c/nerdkits-i2c.html">interrupt-driven I²C communications library</a>.</p>
+<p>Its graphical interface displayed temperature, humidity, date, and time. It also included selection lists for a proposed data-logging interval and time zone.</p>
+<p>The microcontroller could even request the current date and time from the smartphone to set its own real-time clock.</p>
+<p>The recovered source shows that the thermostat and historical data-logging functions were still under development, but the sensing, display, and clock-management code demonstrate how JAC could be used for something considerably more useful than blinking LEDs.</p>
+<p>The same Android application could serve both projects without modification.</p>
+<h2>A Project With Possibilities</h2>
+<p>At the time, I thought JAC might become a popular tool among people experimenting with microcontrollers.</p>
+<p>I could envision applications for weather stations, battery monitors, temperature controllers, test instruments, greenhouse automation, and all sorts of homemade electronic equipment.</p>
+<p>Instead of purchasing a dedicated graphical display and developing its associated software, a hobbyist could use an existing smartphone or tablet.</p>
+<p>The cost of adding a graphical wireless interface to a microcontroller project was essentially the cost of a Bluetooth module.</p>
+<p>I had also begun developing a reusable C library that simplified the generation of JAC interfaces on the AVR side. This allowed subsequent projects to concentrate more on their intended functions and less on assembling individual JSON messages.</p>
+<p>As often happens with my projects, other interests and responsibilities came along, and JAC eventually found its way into the archives.</p>
+<h2>Rediscovering JAC — 2026</h2>
+<p>More than thirteen years later, while putting together this repository of old projects, I began looking for the original JAC software.</p>
+<p>At first, I located a few scattered AVR source files. Then I found the original demonstration video, the compiled Android application, and eventually a collection of my old AVR development directories.</p>
+<p>The biggest surprise was finding the original Eclipse workspace containing the complete Android development project, including the Java source code, native C code, resources, and compiled application.</p>
+<p>What started as an attempt to document an old project turned into a rather successful archaeological expedition through my collection of old hard drives.</p>
+<p>The original JAC development project had survived.</p>
+<p>Looking at it again after all these years, I still like the concept. Microcontrollers have become considerably more capable, wireless communications have improved, and graphical interfaces can now be implemented on a much wider variety of devices.</p>
+<p>The original idea of allowing a small electronic device to define and manage its own remote graphical interface is just as useful today as it was in 2013.</p>
+<p>Perhaps there will eventually be a JAC 2.0.</p>
+<h2>Project Downloads</h2>
+<p>The recovered development files are provided as a historical archive of the original project.</p>
+<p>The archive includes the Android application source, compiled APK, AVR demonstration applications, Bluetooth thermostat project, earlier development experiments, Makefiles, and supporting libraries.</p>
+<p>The software has been preserved in its original development form. The Android application was written for the Android environment of 2013 and may require modification to run on modern devices. The original build environment has not been recreated or tested.</p>
+<p><strong><a href="downloads/JAC-Archive.zip" download>JAC 1.0 — Original Development Archive (41.1 MB)</a></strong></p>
+<footer>Paul Duke — Originally developed 2012–2013; recovered and documented November 2026.<br><small>Background artwork is an artistic reconstruction inspired by the original video.</small><p><a href="../index.html">&larr; Back to Repository</a></p></footer></main></body></html>

@@ -1,0 +1,6 @@
+body { --background-image: url('../jac/assets/jac.webp'); --background-dim: 0.80; }
+main { max-width: 900px; }
+pre { background: rgba(3,23,37,.85); border: 1px solid rgba(180,237,242,.25); border-radius: 6px; padding: 18px; overflow-x: auto; font: 15px/1.55 monospace; color: #d4edf2; }
+.jac-video { margin: 28px 0; text-align: center; }
+.jac-video video { display: block; width: 100%; max-width: 720px; margin: 0 auto; border-radius: 6px; background: #000; }
+.jac-video figcaption { margin-top: 10px; font-size: .9em; }
