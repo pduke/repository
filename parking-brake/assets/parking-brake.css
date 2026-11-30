@@ -1,0 +1,7 @@
+/* Page-specific background and photograph sizing. */
+body {
+    --background-image: url('../parking-brake/assets/parking-brake.webp');
+    --background-dim: 0.78;
+}
+main { max-width: 900px; }
+.article-figure img { max-width: 720px; border-radius: 4px; }

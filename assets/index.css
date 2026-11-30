@@ -59,9 +59,13 @@ body {
 .thumbnail-link[href="jac/jac.html"] img {
     object-position: right center;
 }
-/* Dirt bike thumbnail alignment and brightness */
-.thumbnail-link[href="dirt-bike-years/dirt-bike-years.html"] img {
-    object-position: right center;
-    filter: brightness(2.5);
+/* Dirt bike thumbnail: zoom while keeping the bottom-right corner fixed. */
+.thumbnail-link[href="dirt-bike-years/dirt-bike-years.html"] {
+    overflow: hidden;
 }
+.thumbnail-link[href="dirt-bike-years/dirt-bike-years.html"] img {
+    object-position: right bottom;
+    filter: brightness(2.5);
+    transform: scale(1.25);
+    transform-origin: right bottom;
 }
