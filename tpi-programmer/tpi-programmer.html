@@ -7,6 +7,14 @@
   <title>The AVR TPI Programmer — Paul Duke</title>
   <link rel="stylesheet" href="../assets/style.css">
   <link rel="stylesheet" href="assets/tpi-programmer.css">
+  <style>
+    .hardware-photo { max-width: 620px; margin: 1.4em auto; text-align: center; }
+    .hardware-photo img { display: block; width: 100%; height: auto; margin: 0 auto; }
+    .hardware-photo figcaption { font-size: .88em; line-height: 1.45; margin-top: .5em; }
+    .hardware-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: start; margin: 1.4em 0; }
+    .hardware-gallery .hardware-photo { margin: 0; min-width: 0; }
+    @media (max-width: 650px) { .hardware-gallery { grid-template-columns: 1fr; } }
+  </style>
 </head>
 <body>
 <main>
@@ -66,8 +74,34 @@
   <p>TPI transfers use a 12-bit frame containing a start bit, eight data bits, parity and two stop bits. The later programmer uses two eight-bit SPI transfers to transmit a frame, with additional idle bits. The receive routine aligns incoming data across SPI bytes. The SPI framing routines in the published source credit the ATtiny10 resources at Junk Plus Arduino.</p>
   <p>High-voltage programming is also supported by the firmware through control of an external 12 V reset supply, which can be generated from the USB 5 V supply using a MAX662 charge pump. This permits programming devices whose reset function has been disabled. The 12 V supply must be switched with suitable external circuitry; it must not be connected directly to an Uno I/O pin.</p>
   <p>The pushbutton controls the reset-capacitor connection so that the Uno can be updated through its bootloader when desired, without automatically resetting each time AVRDUDE opens the serial port to program a target. The optional LCD support was retained.</p>
+  <p>In November 2026, I rediscovered the original UNO_TPI hardware. I had built the circuitry on a little solderless breadboard mounted on an Arduino prototyping shield. The entire assembly plugs directly onto the Uno.</p>
+  <figure class="hardware-photo">
+    <a href="assets/uno-tpi-shield.webp"><img src="assets/uno-tpi-shield.webp" alt="Original UNO_TPI programmer on an Arduino prototyping shield" loading="lazy"></a>
+    <figcaption>The original UNO_TPI prototyping shield, rediscovered in November 2026.</figcaption>
+  </figure>
+  <h2>Working With the ATtiny10</h2>
+  <p>Programming the little six-pin chip was only part of the challenge. I also needed a convenient way to handle it during development and when assembling several copies of a project. I used small SOT-23-6 breakout boards to adapt individual chips to ordinary solderless breadboards. I still have a collection of six of them plugged into a miniature breadboard. I wonder what programs I left on those chips!</p>
+  <figure class="hardware-photo">
+    <a href="assets/tiny10-breakout-collection.webp"><img src="assets/tiny10-breakout-collection.webp" alt="Six ATtiny10 chips on small green breakout boards in a yellow breadboard" loading="lazy"></a>
+    <figcaption>A six-pack of ATtiny10s from my development days. The contents of their flash memory have not yet been identified.</figcaption>
+  </figure>
+  <p>For programming loose chips before assembly, I made a separate adapter using a miniature clamshell socket. The socket sits on a custom purple PCB with pins underneath for plugging into a breadboard. It made programming a batch of ATtiny10s possible without soldering each chip to an individual adapter. The underside of the board still bears my name and the date, October 22, 2013.</p>
+  <div class="hardware-gallery">
+  <figure class="hardware-photo">
+    <a href="assets/tiny10-socket-closed.webp"><img src="assets/tiny10-socket-closed.webp" alt="SOT-23-6 programming socket closed" loading="lazy"></a>
+    <figcaption>Socket closed.</figcaption>
+  </figure>
+  <figure class="hardware-photo">
+    <a href="assets/tiny10-socket-open.webp"><img src="assets/tiny10-socket-open.webp" alt="Programming socket open showing six contacts" loading="lazy"></a>
+    <figcaption>Socket open, showing the contacts.</figcaption>
+  </figure>
+  <figure class="hardware-photo">
+    <a href="assets/tiny10-socket-back.webp"><img src="assets/tiny10-socket-back.webp" alt="Underside of purple socket adapter PCB marked DUKE 22-Oct-2013" loading="lazy"></a>
+    <figcaption>My custom adapter, dated 22-Oct-2013.</figcaption>
+  </figure>
+  </div>
   <h2>A Practical Application</h2>
-  <p>One application of the programmer was my <a href="../attiny10-candle/attiny10-candle.html">ATtiny10 electronic candle</a>. I made a homemade five-pogo-pin programming probe that contacted pads on the candle PCB, eliminating the need for a permanent programming connector.</p>
+  <p>One application of the programmer was my <a href="../attiny10-candle/attiny10-candle.html">ATtiny10 electronic candle</a>. I made a homemade five-pogo-pin programming probe that contacted pads on the candle PCB, eliminating the need for a permanent programming connector. Between the breakout boards, the socket and the pogo-pin probe, I had a way to program the little devices at each stage of development and assembly.</p>
   <h2>Source Code and Project Files</h2>
   <p>In November 2026 I rediscovered a large collection of my old AVR development files on a drive in my shop computer. Among them were the native USB programmer, the Arduino sketch and the development source for AVR_TPI v1.1, along with the published UNO_TPI version. Although the original v1.0 revision has not been recovered separately, the program itself survives in its later version.</p>
   <p>The download brings these implementations together with the supporting libNoter and libnerdkits libraries, original Makefiles, AVRDUDE configuration, ATtiny10 test programs, historical source revisions, compiled firmware, schematic and photographs. The USB_TPI makefile references LUFA-120730; the archive includes LUFA-130901 as a possible substitute. Its compatibility has not been tested.</p>

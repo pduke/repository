@@ -1,0 +1,7 @@
+/* Page-specific background and photograph sizing. */
+body {
+    --background-image: url('../brisa-pond-rescue/assets/brisa-running.webp');
+    --background-dim: 0.76;
+}
+main { max-width: 900px; }
+.article-figure img { max-width: 820px; border-radius: 4px; }

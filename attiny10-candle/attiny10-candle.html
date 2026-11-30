@@ -27,9 +27,19 @@
   <h2>Daylight Detection and Battery Conservation</h2>
   <p>To measure ambient light, the software charges a capacitor and then measures how long it takes to discharge through a photocell. This uses a single I/O pin without requiring the analog-to-digital converter. Separate light and dark thresholds provide hysteresis so the candle does not continually switch on and off around twilight.</p>
   <p>During daylight the LEDs and PWM timer are turned off, and the processor enters power-down sleep. The watchdog timer wakes it periodically to check the light level. When darkness returns, the candle resumes flickering automatically.</p>
-  <p>In 2016 I added low-battery detection. After a sustained low-battery indication, the normal flicker is replaced by brief occasional flashes, conserving the remaining battery power.</p>
+  <p>The 2016 firmware also contains a low-battery detection routine. After a sustained HIGH on PB3, it replaces the normal flicker with brief occasional flashes to conserve power. The revision 1.1 board has no battery-sensing circuit connected to PB3, so this feature is not functional on that board as designed. It may be a carryover from an earlier hardware design.</p>
   <h2>Programming the ATtiny10</h2>
-  <p>The ATtiny10 uses the Tiny Programming Interface (TPI) rather than the conventional AVR SPI programming interface. I made a homemade five-pogo-pin programming probe that mates with pads on the circuit board, eliminating the need for a permanent programming connector on each candle.</p>
+  <p>The ATtiny10 uses the Tiny Programming Interface (TPI) rather than the conventional AVR SPI programming interface. I made a homemade five-pogo-pin programming probe that mates with pads on the circuit board, eliminating the need for a permanent programming connector on each candle. The 2016 Makefile disables the reset function to make PB3 available as a fourth I/O pin. Reprogramming a device configured this way requires 12 V on the RESET pad, rather than the usual low-voltage reset signal.</p>
+  <h2>Rediscovered in November 2026</h2>
+  <p>In November 2026, I rediscovered several original assembled but unused candles. I put fresh batteries in one, turned off the lights, and it fired right up after nearly fourteen years on the shelf. I even found a small paper shade for the demonstration.</p>
+  <p>In the video below, I turn the overhead light on and off to demonstrate the automatic daylight sensing, then lift the shade to show the two LEDs in action before replacing it. The original candle still works just as intended.</p>
+  <figure style="margin: 1.5em auto; max-width: 480px;">
+    <video controls loop playsinline preload="metadata" width="720" height="720" style="display: block; width: 100%; height: auto; border-radius: 4px;">
+      <source src="downloads/candle-demo.mp4" type="video/mp4">
+      Your browser does not support embedded video. <a href="downloads/candle-demo.mp4">Watch the demonstration</a>.
+    </video>
+    <figcaption style="margin-top: 0.6em;">The original ATtiny10 candle in operation, November 2026. <a href="downloads/candle-demo.mp4" download>Download the video</a> (silent MP4).</figcaption>
+  </figure>
   <h2>Project Files</h2>
   <p>The recovered project archive includes the original firmware and build files, earlier ATmega328 and ATtiny85 candle designs, EAGLE schematics and board layouts, panelized PCB files, photographs and supporting libraries. These are the historical development files recovered in November 2026; the archived firmware has not been rebuilt.</p>
   <p><strong><a href="downloads/attiny10-candle.zip" download>Download attiny10-candle.zip</a></strong></p>
