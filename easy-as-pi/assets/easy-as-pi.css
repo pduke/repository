@@ -1,0 +1,19 @@
+/* Easy as Pi article — uses repository shared style.css */
+body { --background-image: url('../easy-as-pi/assets/easy-as-pi.webp'); --background-dim: 0.8; }
+main.easy-article { max-width: 900px; }
+.easy-article .hardware-photo img { max-width: 850px; border-radius: 6px; }
+.easy-article .calculator-photo img { max-width: 390px; }
+.easy-article .info-photo img, .easy-article .benchmark-photo img { max-width: 559px; }
+.easy-article .article-figure img { object-fit: contain; }
+.easy-article .article-figure figcaption { max-width: 720px; margin: 9px auto 0; }
+.easy-article .results { width: 100%; border-collapse: collapse; margin: 18px 0 24px; font-size: 0.94em; background: rgba(3,23,37,.72); }
+.easy-article .results th, .easy-article .results td { padding: 10px 12px; border-bottom: 1px solid rgba(180,237,242,.23); text-align: left; }
+.easy-article .results th { color: #b4edf2; }
+.easy-article .results td:nth-child(n+2) { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.easy-article .pi-digits { max-width: 100%; padding: 13px; background: rgba(3,23,37,.76); border: 1px solid rgba(180,237,242,.25); overflow-x: auto; font-size: .91em; }
+.easy-article .pi-digits code { white-space: nowrap; color: #b4edf2; }
+@media (max-width: 600px) { .easy-article .results { font-size: .76em; } .easy-article .results th, .easy-article .results td { padding: 8px 5px; } }
+/* Easy as Pi thumbnail brightness */
+.thumbnail-link[href="easy-as-pi/easy-as-pi.html"] img {
+    filter: brightness(0.65);
+}

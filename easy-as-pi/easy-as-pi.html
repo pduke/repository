@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Paul Duke">
+  <meta name="description" content="A bare-metal ATmega168 runs a complete scientific calculator with 16 KiB of flash and a graphical interface supplied by JAC.">
+  <title>Easy as Pi — A Scientific Calculator in 16 KB — Paul Duke</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="assets/easy-as-pi.css">
+</head>
+<body>
+<main class="easy-article">
+  <p><a href="../index.html">&larr; Back to Repository</a></p>
+  <h1>Easy as Pi — A Scientific Calculator in 16 KB</h1>
+  <p class="byline"><strong>Paul Duke</strong> — December 14, 2026</p>
+
+  <p>When I was 21 and attending technical school, I bought a fancy Sears LCD calculator. I proudly wore it in a pouch on my belt, complete with a pocket protector, mechanical pencils and a gray briefcase full of technical goodies.</p>
+  <p><strong>Nerd Training 101.</strong></p>
+  <p>More than half a century later, I'm still playing with calculators. Only this time, I'm building my own.</p>
+
+  <h2>A Little Chip with a Big Job</h2>
+  <p>As part of the development of <strong>JAC (JSON Automation Console)</strong>, I decided to build a scientific calculator to demonstrate what the system could do.</p>
+  <p>Rather than start with a powerful modern processor, I started with a bare-metal ATmega328P and then set myself a more interesting challenge: could I fit the entire application onto my old ATmega168 from the original NerdKit?</p>
+  <p>I named this version <strong>BM168</strong>, short for <em>Bare Metal 168</em>. The application is programmed directly in C, with no operating system and no Arduino framework. The ATmega168 is an eight-bit processor with just <strong>16 KiB of flash and 1 KiB of SRAM</strong>, running at 7.3728 MHz, with no floating-point hardware or graphics hardware of its own.</p>
+  <figure class="article-figure hardware-photo"><img src="assets/bm168-chip.webp" width="2048" height="1361" alt="Original Nikon photograph of an ATmega168-20PU microcontroller and crystal on a breadboard" loading="lazy"><figcaption>The real ATmega168-20PU on its breadboard. The chip markings are visible in the original Nikon photograph.</figcaption></figure>
+  <p>Yet it runs a scientific calculator with:</p>
+  <ul>
+    <li>Arithmetic, trigonometric, logarithmic and exponential functions.</li>
+    <li>Scientific notation, memory operations, and degree/radian modes.</li>
+    <li>A colorful, resizable graphical interface.</li>
+    <li>Calculation execution timing.</li>
+    <li>Hardware information and runtime SRAM monitoring.</li>
+    <li>Automatic reconnection with application state preservation.</li>
+    <li>A processor benchmark I call <strong>Easy as Pi</strong>.</li>
+  </ul>
+  <figure class="article-figure calculator-photo"><img src="assets/calculator.webp" width="561" height="779" alt="BM168 scientific calculator interface with blue buttons, science functions, and bottom row containing Info and Easy as Pi" loading="lazy"><figcaption>The calculator's graphical interface, created through JAC.</figcaption></figure>
+
+  <h2>Making Every Byte Count</h2>
+  <p>I developed the application on the ATmega328P while regularly compiling it for the smaller ATmega168. I wasn't willing to sacrifice calculator functionality to make it fit. Instead, I paid careful attention to memory usage, shared code, constant strings, and compiler optimization.</p>
+  <table class="results"><thead><tr><th>Resource</th><th>Used</th><th>Available</th></tr></thead><tbody>
+    <tr><td>Program memory</td><td>16,204 bytes</td><td>16,384 bytes</td></tr>
+    <tr><td>Static SRAM</td><td>271 bytes</td><td>1,024 bytes</td></tr>
+    <tr><td>Observed peak SRAM consumption</td><td>692 bytes</td><td>1,024 bytes</td></tr>
+  </tbody></table>
+  <p>That left just <strong>180 bytes of flash</strong> unused, and <strong>332 bytes of SRAM</strong> untouched after thoroughly exercising the application. Not a single calculator function had to be sacrificed.</p>
+  <p>A runtime SRAM monitor tracks the memory that has remained untouched since startup. It provides a useful high-water-mark indication of stack and working-memory usage during the tests performed—not an absolute guarantee against every possible future memory demand.</p>
+  <figure class="article-figure info-photo"><img src="assets/hardware-info.webp" width="559" height="405" alt="BM168 information screen showing 16 KiB flash, 1 KiB SRAM, 7.3728 MHz clock, UART 460800 baud and 332 unused SRAM bytes" loading="lazy"><figcaption>BM168 hardware information, including the observed unused SRAM.</figcaption></figure>
+
+  <h2>Easy as Pi</h2>
+  <p>The benchmark uses an integer spigot algorithm to calculate Pi to 10, 25 or 50 decimal places, independently of the processor's floating-point precision. Both processors calculated all 50 decimal places correctly:</p>
+  <p class="pi-digits"><code>3.14159265358979323846264338327950288419716939937510</code></p>
+  <table class="results"><thead><tr><th>Processor</th><th>Clock</th><th>Execution time, 50 places</th></tr></thead><tbody>
+    <tr><td>ATmega168</td><td>7.3728 MHz</td><td>384.191 ms</td></tr>
+    <tr><td>ATmega328P</td><td>18.432 MHz</td><td>153.678 ms</td></tr>
+  </tbody></table>
+  <p>The performance difference tracks the clock-speed ratio almost perfectly. The calculations are performed on the microcontroller, and the reported time excludes serial communications and graphical display updates. I'll be able to compare this same benchmark as the calculator moves to other processors.</p>
+  <figure class="article-figure benchmark-photo"><img src="assets/pi-benchmark.webp" width="561" height="293" alt="Easy as Pi benchmark shows 50 decimal places of Pi calculated in 384190.53 microseconds on BM168" loading="lazy"><figcaption>Fifty decimal places calculated on the 7.3728 MHz ATmega168 in 384.191 milliseconds.</figcaption></figure>
+
+  <h2>Pushing the Communications Speed</h2>
+  <p>As a final experiment, I increased the ATmega168 serial speed from 115200 to 230400 baud, and then to <strong>460800 baud</strong>. The little processor handled four times the original speed without any observed problems, and the calculator screen painted noticeably faster.</p>
+  <p>The <strong>7.3728 MHz crystal</strong> wasn't chosen arbitrarily. It is a UART-friendly frequency: with the AVR's double-speed UART mode, 115200, 230400 and 460800 baud have <strong>zero theoretical divider error</strong>. That does not remove real-world clock tolerances or communications constraints, but it avoids error from the baud-rate divisor itself.</p>
+  <p>At 460800 baud, standard 8N1 framing gives a theoretical maximum of 46,080 bytes of serial data per second. My other UART-friendly crystal, 18.432 MHz, is next on the test list for this same ATmega168.</p>
+
+  <h2>From JAC 0.1 to JAC 1.0</h2>
+  <p>JAC began back in 2013 as an experiment: could a little microcontroller create and control a useful graphical interface without having to run a graphical system itself? The <a href="../jac/jac.html">original JAC project and 2013 demonstration</a> are still available in this repository.</p>
+  <p>That original JAC 0.1 proved the idea. The current JAC 1.0 project is a redesign using a native Linux GTK4 console, a reusable embedded client library, and a streaming JSON protocol.</p>
+  <p>The scientific calculator is an ideal demonstration because it puts the interface through its paces: buttons, numerical displays, layouts, colors, input, timing, and continuous two-way communication. At the same time, the calculations and application logic remain on the microcontroller.</p>
+
+  <h2>The Beauty of JAC</h2>
+  <p>The microprocessor defines its graphical interface by sending JAC protocol messages. The desktop console displays it, returns button events and other input, and handles the communications. The processor can concentrate on the application itself—without a dedicated display, keypad or graphics hardware.</p>
+  <p>From a tiny AVR on a breadboard to more capable processors, that separation is what makes the approach so useful.</p>
+
+  <h2>A Milestone for JAC 1.0</h2>
+  <p>The calculator marks an important milestone in the development of JAC 1.0: a substantial, interactive application that brings together the new console and embedded client library.</p>
+  <p><strong>JAC 1.0 remains under active development and has not yet been publicly released.</strong> There is more testing and work ahead, with plans to bring the calculator and its benchmark to Arduino, Raspberry Pi, desktop Linux and other platforms, and eventually to develop an Android console. But this is a significant step toward the first release.</p>
+  <p>Some people do crossword puzzles. I program for fun.</p>
+  <p>More than half a century after buying that Sears calculator, I'm still finding new ways to entertain myself with numbers and computers.</p>
+  <p><strong>Some things never change.</strong></p>
+
+  <footer>
+    <p><a href="../jac/jac.html">Explore the original JAC project (2013)</a></p>
+    <p><a href="../index.html">&larr; Back to Repository</a></p>
+  </footer>
+</main>
+</body>
+</html>
