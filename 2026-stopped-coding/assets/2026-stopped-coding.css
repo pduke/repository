@@ -1,0 +1,5 @@
+/* 2026: The Year I Stopped Coding — matches the repository's shared design. */
+body {
+  --background-image: url('../2026-stopped-coding/assets/2026-stopped-coding.webp');
+  --background-dim: 0.65;
+}

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Paul Duke">
+  <meta name="description" content="After fifty years of programming, I let AI write the code while I handle the design, engineering, testing and decisions.">
+  <title>2026: The Year I Stopped Coding — Paul Duke</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="assets/2026-stopped-coding.css">
+</head>
+<body>
+<main>
+  <p><a href="../index.html">&larr; Back to Repository</a></p>
+  <h1>2026: The Year I Stopped Coding</h1>
+  <p class="byline"><strong>Paul Duke</strong> — December 14, 2026</p>
+<p>After more than fifty years of writing computer programs, I stopped coding in 2026. I didn&#x27;t stop developing software. Quite the opposite. I&#x27;ve probably accomplished more programming this year than I have in quite some time. The difference is that I now let artificial intelligence write the code. My goal is to reach the point where AI writes every line, and I write none.</p>
+
+<p>That might sound strange coming from someone who has spent most of his life programming computers, but I&#x27;ve discovered that much of what I enjoy about programming has very little to do with typing code.</p>
+
+<h2>Fifty Years of Telling Computers What to Do</h2>
+
+<p>I started programming when computers were large, memory was expensive, and programmers had to pay attention to every byte. Over the years, I&#x27;ve worked with mainframes, minicomputers, personal computers, embedded processors, and more programming languages than I care to remember. I&#x27;ve watched programming evolve from punched cards and primitive terminals to sophisticated development environments.</p>
+
+<p>Each generation of tools made certain things easier, but the fundamental job remained the same: understand the problem, design a solution, tell the computer what to do, and determine whether it actually did it. Along the way, I spent an enormous amount of time looking up command syntax, reading documentation, debugging code, and digging through diagnostic output. All necessary work, but not necessarily the most enjoyable part. Then artificial intelligence came along and changed the equation.</p>
+
+<h2>The Copy-and-Paste Development Environment</h2>
+
+<p>Much of my computer work now follows a remarkably simple procedure. I describe what I want to accomplish, AI generates a command, and I copy it into a Linux terminal and execute it. I copy the results back into AI, which analyzes the output and suggests the next step. Then I repeat the process until the job is done.</p>
+
+<p>I know how to use tools like <code>avrdude</code>, the utility for programming AVR microcontrollers. Given the documentation and enough time, I can construct the commands myself. But remembering all the options and getting the syntax exactly right is tedious. Now I simply describe what I want, and AI supplies the command. The same applies to Linux utilities such as <code>grep</code>, <code>awk</code>, and <code>sed</code>. An experienced administrator might construct a clever command to extract a few important lines from a lengthy system log. I could do much of that myself, but why spend the time? I can paste the output into AI and let it identify what matters, or have it generate the filtering command.</p>
+
+<p>Sometimes a program produces hundreds of lines of diagnostic output. Instead of reading through the entire thing looking for a handful of useful messages, I let AI analyze it. What once required considerable time and concentration often becomes a quick exchange. I&#x27;ve used this approach to troubleshoot network problems, configure Linux computers, tune system performance, and straighten out problems that once might have consumed days of research and experimentation. More than once, I&#x27;ve accomplished the whole job in an hour or so.</p>
+
+<p>It&#x27;s not that I&#x27;ve forgotten how to use the tools. I&#x27;ve simply found a faster way to use them.</p>
+
+<h2>Building Software Without Writing the Code</h2>
+
+<p>My biggest experiment with this new approach is <a href="../jac/jac.html">JAC, the JSON Automation Console</a>, a project I originally started in 2013 and completely redesigned in 2026. JAC allows small microcontrollers to create and control graphical applications on a desktop computer by exchanging JSON messages. The microcontroller handles the application logic, while the desktop provides the graphical interface. I&#x27;m developing the new system for Linux using GTK4, along with embedded libraries for AVR, Arduino, and eventually other processors.</p>
+
+<p>AI writes the implementation. I decide what the system should do, how it should behave, and what hardware it needs to support. I compile the code, run it on actual equipment, examine the results, and direct the next changes. Sometimes AI proposes an approach I don&#x27;t like, misunderstands a requirement, or introduces a bug. And sometimes I know exactly what&#x27;s wrong and how to fix it. In those cases, I explain the correction and have AI implement it. I don&#x27;t need to take over the keyboard.</p>
+
+<p>One early code review revealed numerous duplicated strings in the JAC libraries. On a desktop computer, that would hardly matter, but I was targeting microcontrollers with extremely limited memory. I directed AI to consolidate the repeated strings and verify the savings in the compiled program. That became the beginning of my AI memory-minimization discipline: eliminate unnecessary duplication, conserve memory, and measure the actual results.</p>
+
+<p>That discipline paid off when I developed a <a href="../easy-as-pi/easy-as-pi.html">scientific calculator as a demonstration application</a>. I managed to fit the entire calculator into an ATmega168 microcontroller with just 16 KB of program memory and 1 KB of RAM. The finished program had only 180 bytes of flash remaining. The calculator performs all its calculations on the tiny eight-bit processor while JAC provides the graphical interface on my Linux desktop. I didn&#x27;t write the calculator code myself. I designed the application, directed its development, tested it, and kept working until it did what I wanted.</p>
+
+<h2>AI Still Has Its Rough Edges</h2>
+
+<p>This doesn&#x27;t mean AI is infallible. Far from it. Sometimes it makes mistakes that are immediately obvious to someone with programming experience. Other times the mistakes are subtle and require testing to uncover. Occasionally it repeats an error even after I&#x27;ve explained the problem. But I don&#x27;t have to depend on AI to recognize every mistake or decide how to correct it. That&#x27;s where my years of experience come in. I can identify the problem, explain the solution, and have AI make the changes.</p>
+
+<p>There&#x27;s also a practical limitation I&#x27;ve encountered several times: long development conversations eventually become too large. I&#x27;ve been effectively blue-screened in the middle of working on something complicated. I&#x27;ve learned to keep an eye on the length of a session and arrange a handoff before reaching that point. I have AI prepare a detailed summary of the project, including the current state, technical decisions, unresolved problems, and next steps. I carry that information into a fresh conversation and resume with very little lost time. It&#x27;s an imperfect system, but it works remarkably well.</p>
+
+<h2>A New Level of Programming</h2>
+
+<p>Looking back over fifty years, I&#x27;ve seen a lot of changes in the tools programmers use. Artificial intelligence may be the most significant one yet. For me, the real benefit isn&#x27;t simply that AI can generate code. It&#x27;s that AI can handle so much of the routine work between having an idea and seeing it become reality.</p>
+
+<p>I no longer need to remember every command-line option, search manuals for obscure syntax, read through hundreds of lines of diagnostics, or write and rewrite routine code. I can spend more of my time designing systems, experimenting with hardware, solving interesting problems, and testing the results.</p>
+
+<p>I&#x27;m retired. Nobody is paying me to develop JAC, and I don&#x27;t have deadlines to meet. I do it because I enjoy the challenge of making things work. My goal is simple: I want AI to write all the code while I continue doing the engineering.</p>
+
+<p>After more than fifty years, I haven&#x27;t lost my enthusiasm for programming. I&#x27;ve simply acquired a remarkably powerful new tool. <strong>2026 wasn&#x27;t the year I stopped programming. It was the year I stopped writing the code.</strong></p>
+<footer>
+  <p><a href="../easy-as-pi/easy-as-pi.html">Easy as Pi — A Scientific Calculator in 16 KB</a></p>
+  <p><a href="../index.html">&larr; Back to Repository</a></p>
+</footer>
+</main>
+</body>
+</html>

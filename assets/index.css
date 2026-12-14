@@ -69,3 +69,14 @@ body {
     transform: scale(1.25);
     transform-origin: right bottom;
 }
+
+/* 2026: The Year I Stopped Coding — adjustable thumbnail brightness.
+   This applies to the original, undarkened image copy. */
+.thumbnail-link[href="2026-stopped-coding/2026-stopped-coding.html"] img {
+    filter: brightness(1.30);
+}
+
+.thumbnail-link[href="2026-stopped-coding/2026-stopped-coding.html"] img {
+    filter: brightness(1.10);
+    object-fit: contain;
+}
