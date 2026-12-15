@@ -34,33 +34,36 @@
     <li>Automatic reconnection with application state preservation.</li>
     <li>A processor benchmark I call <strong>Easy as Pi</strong>.</li>
   </ul>
-  <figure class="article-figure calculator-photo"><img src="assets/calculator.webp" width="561" height="779" alt="BM168 scientific calculator interface with blue buttons, science functions, and bottom row containing Info and Easy as Pi" loading="lazy"><figcaption>The calculator's graphical interface, created through JAC.</figcaption></figure>
+  <figure class="article-figure calculator-photo"><img src="assets/calculator.webp" width="609" height="836" alt="BM168 scientific calculator showing pi, the Easy as Pi button, and Native AVR software floating point at 7.3728 MHz and 921600 baud" loading="lazy"><figcaption>The BM168 calculator running through JAC at 921,600 baud.</figcaption></figure>
 
   <h2>Making Every Byte Count</h2>
   <p>I developed the application on the ATmega328P while regularly compiling it for the smaller ATmega168. I wasn't willing to sacrifice calculator functionality to make it fit. Instead, I paid careful attention to memory usage, shared code, constant strings, and compiler optimization.</p>
+  <p>Before I increased the serial receive buffer, the memory measurements were:</p>
   <table class="results"><thead><tr><th>Resource</th><th>Used</th><th>Available</th></tr></thead><tbody>
     <tr><td>Program memory</td><td>16,204 bytes</td><td>16,384 bytes</td></tr>
     <tr><td>Static SRAM</td><td>271 bytes</td><td>1,024 bytes</td></tr>
     <tr><td>Observed peak SRAM consumption</td><td>692 bytes</td><td>1,024 bytes</td></tr>
   </tbody></table>
-  <p>That left just <strong>180 bytes of flash</strong> unused, and <strong>332 bytes of SRAM</strong> untouched after thoroughly exercising the application. Not a single calculator function had to be sacrificed.</p>
+  <p>That left just <strong>180 bytes of flash</strong> unused and <strong>332 bytes of SRAM</strong> untouched during the original tests. I kept the full calculator functionality, including trigonometric functions in degree and radian modes, which I verified without needing corrective changes.</p>
+  <p>Later, I doubled the serial receive buffer from 64 to 128 bytes to sustain a faster connection. The latest information screen reports <strong>269 bytes of SRAM still untouched</strong>. The figures in the table above describe the earlier build, not a fresh flash or static-SRAM measurement after that buffer change.</p>
   <p>A runtime SRAM monitor tracks the memory that has remained untouched since startup. It provides a useful high-water-mark indication of stack and working-memory usage during the tests performed—not an absolute guarantee against every possible future memory demand.</p>
-  <figure class="article-figure info-photo"><img src="assets/hardware-info.webp" width="559" height="405" alt="BM168 information screen showing 16 KiB flash, 1 KiB SRAM, 7.3728 MHz clock, UART 460800 baud and 332 unused SRAM bytes" loading="lazy"><figcaption>BM168 hardware information, including the observed unused SRAM.</figcaption></figure>
+  <figure class="article-figure info-photo"><img src="assets/hardware-info.webp" width="609" height="407" alt="BM168 hardware information showing 16 KiB flash, 1 KiB SRAM, 7.3728 MHz clock, UART 921600 baud and 269 unused SRAM bytes" loading="lazy"><figcaption>Hardware information after increasing the receive buffer: 921,600 baud, with 269 bytes of SRAM still untouched during testing.</figcaption></figure>
 
   <h2>Easy as Pi</h2>
-  <p>The benchmark uses an integer spigot algorithm to calculate Pi to 10, 25 or 50 decimal places, independently of the processor's floating-point precision. Both processors calculated all 50 decimal places correctly:</p>
+  <p>The benchmark uses an integer spigot algorithm to calculate Pi to 10, 25 or 50 decimal places, independently of the processor's floating-point precision. Both processors calculated all 50 decimal places correctly. The BM168 run uses up to 382 bytes of benchmark workspace:</p>
   <p class="pi-digits"><code>3.14159265358979323846264338327950288419716939937510</code></p>
   <table class="results"><thead><tr><th>Processor</th><th>Clock</th><th>Execution time, 50 places</th></tr></thead><tbody>
     <tr><td>ATmega168</td><td>7.3728 MHz</td><td>384.191 ms</td></tr>
     <tr><td>ATmega328P</td><td>18.432 MHz</td><td>153.678 ms</td></tr>
   </tbody></table>
   <p>The performance difference tracks the clock-speed ratio almost perfectly. The calculations are performed on the microcontroller, and the reported time excludes serial communications and graphical display updates. I'll be able to compare this same benchmark as the calculator moves to other processors.</p>
-  <figure class="article-figure benchmark-photo"><img src="assets/pi-benchmark.webp" width="561" height="293" alt="Easy as Pi benchmark shows 50 decimal places of Pi calculated in 384190.53 microseconds on BM168" loading="lazy"><figcaption>Fifty decimal places calculated on the 7.3728 MHz ATmega168 in 384.191 milliseconds.</figcaption></figure>
+  <figure class="article-figure benchmark-photo"><img src="assets/pi-benchmark.webp" width="610" height="299" alt="Easy as Pi benchmark showing 50 decimal places of Pi calculated in 384190.53 microseconds at 7.3728 MHz, with up to 382 bytes of workspace" loading="lazy"><figcaption>Fifty verified decimal places in 384.19053 milliseconds, using up to 382 bytes of workspace.</figcaption></figure>
 
   <h2>Pushing the Communications Speed</h2>
-  <p>As a final experiment, I increased the ATmega168 serial speed from 115200 to 230400 baud, and then to <strong>460800 baud</strong>. The little processor handled four times the original speed without any observed problems, and the calculator screen painted noticeably faster.</p>
-  <p>The <strong>7.3728 MHz crystal</strong> wasn't chosen arbitrarily. It is a UART-friendly frequency: with the AVR's double-speed UART mode, 115200, 230400 and 460800 baud have <strong>zero theoretical divider error</strong>. That does not remove real-world clock tolerances or communications constraints, but it avoids error from the baud-rate divisor itself.</p>
-  <p>At 460800 baud, standard 8N1 framing gives a theoretical maximum of 46,080 bytes of serial data per second. My other UART-friendly crystal, 18.432 MHz, is next on the test list for this same ATmega168.</p>
+  <p>I increased the ATmega168 serial speed from 115,200 to 230,400 and 460,800 baud, and then decided to try <strong>921,600 baud</strong>. The first connection succeeded, but the initial JSON date/time exchange failed. The likely problem was that incoming data was arriving faster than the program could process it, overflowing the 64-byte serial receive buffer.</p>
+  <p>I increased the receive buffer to 128 bytes, without changing the processor clock or JSON parser, and tested again. <strong>It worked.</strong> My little ATmega168, running at only 7.3728 MHz, now communicates successfully with the JAC console at 921,600 baud. The calculator screen paints noticeably faster, too.</p>
+  <p>The <strong>7.3728 MHz crystal</strong> wasn't chosen arbitrarily. It is a UART-friendly frequency: with the AVR's double-speed UART mode, 115,200, 230,400, 460,800 and 921,600 baud all have <strong>zero theoretical divider error</strong>. At 921,600 baud, the processor clock allows only eight cycles per serial bit, or 80 cycles per complete 8-N-1 character. The theoretical serial throughput is 92,160 bytes per second, though actual application throughput is lower.</p>
+  <p>Next I plan to try the 18.432 MHz crystal on this same ATmega168. That's 2.5 times the present clock, but everything described here was accomplished at 7.3728 MHz.</p>
 
   <h2>From JAC 0.1 to JAC 1.0</h2>
   <p>JAC began back in 2013 as an experiment: could a little microcontroller create and control a useful graphical interface without having to run a graphical system itself? The <a href="../jac/jac.html">original JAC project and 2013 demonstration</a> are still available in this repository.</p>
