@@ -1,0 +1,15 @@
+/* The Land of Milk and Honey — artwork and contrast are adjustable here. */
+body {
+    --background-image: url('../land-of-milk-and-honey/assets/land-of-milk-and-honey.webp');
+    --background-dim: 0.72;
+    background-size: cover;
+}
+body { background-color: #171a17; }
+main { max-width: 860px; }
+h1, h2 { color: #f7dca9; }
+a { color: #f5d392; }
+a:hover { color: #ffffff; }
+.byline { color: #f4e2c5; }
+.article-figure { max-width: 750px; margin: 36px auto; }
+.article-figure img { border-radius: 6px; }
+.article-figure figcaption { color: #ead5b4; }

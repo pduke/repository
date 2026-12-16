@@ -80,3 +80,9 @@ body {
     filter: brightness(1.10);
     object-fit: contain;
 }
+
+/* Milk and Honey thumbnail — tweak brightness here. */
+.thumbnail-link[href="land-of-milk-and-honey/land-of-milk-and-honey.html"] img {
+    object-fit: contain;
+    filter: brightness(1.00);
+}
