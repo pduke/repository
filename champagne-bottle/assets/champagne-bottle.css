@@ -1,0 +1,20 @@
+/* Champagne Bottle story — background and contrast can be tuned here. */
+body {
+    /* Resolved relative to ../assets/style.css, the shared stylesheet. */
+    --background-image: url('../champagne-bottle/assets/desert-background.webp');
+    --background-dim: 0.82;
+    background-color: #171b1f;
+    background-position: center top;
+    background-size: cover;
+}
+main { max-width: 900px; }
+h1, h2 { color: #ecd8ad; }
+a { color: #e8d1a6; }
+a:hover { color: white; }
+.byline { color: #dfd9cf; }
+.article-figure { margin: 36px auto; text-align: center; max-width: 760px; }
+.article-figure img { display: block; max-width: 100%; width: auto; height: auto; margin: auto; border-radius: 7px; box-shadow: 0 6px 24px rgba(0,0,0,.35); }
+.article-figure figcaption { color: #ddd1bd; font-size: .85em; margin-top: 8px; }
+.article-figure.wide { max-width: 920px; }
+.article-figure.portrait { max-width: 525px; }
+@media (max-width: 700px) { main { max-width: 100%; } }
