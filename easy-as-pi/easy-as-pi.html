@@ -50,20 +50,33 @@
   <figure class="article-figure info-photo"><img src="assets/hardware-info.webp" width="609" height="407" alt="BM168 hardware information showing 16 KiB flash, 1 KiB SRAM, 7.3728 MHz clock, UART 921600 baud and 269 unused SRAM bytes" loading="lazy"><figcaption>Hardware information after increasing the receive buffer: 921,600 baud, with 269 bytes of SRAM still untouched during testing.</figcaption></figure>
 
   <h2>Easy as Pi</h2>
-  <p>The benchmark uses an integer spigot algorithm to calculate Pi to 10, 25 or 50 decimal places, independently of the processor's floating-point precision. Both processors calculated all 50 decimal places correctly. The BM168 run uses up to 382 bytes of benchmark workspace:</p>
+  <p>The benchmark uses an integer spigot algorithm to calculate Pi to 10, 25 or 50 decimal places, independently of the processor's floating-point precision. The 50-place output has been verified, and the BM168 run uses up to 382 bytes of benchmark workspace:</p>
   <p class="pi-digits"><code>3.14159265358979323846264338327950288419716939937510</code></p>
   <table class="results"><thead><tr><th>Processor</th><th>Clock</th><th>Execution time, 50 places</th></tr></thead><tbody>
-    <tr><td>ATmega168</td><td>7.3728 MHz</td><td>384.191 ms</td></tr>
-    <tr><td>ATmega328P</td><td>18.432 MHz</td><td>153.678 ms</td></tr>
+    <tr><td>Bare-metal ATmega168</td><td>7.3728 MHz</td><td>384.191 ms</td></tr>
+    <tr><td>Bare-metal ATmega328P</td><td>18.432 MHz</td><td>153.678 ms</td></tr>
+    <tr><td>Bare-metal ATmega328P</td><td>16 MHz</td><td>177.035 ms</td></tr>
+    <tr><td>Arduino Nano (ATmega328P)</td><td>16 MHz</td><td>178.100 ms</td></tr>
   </tbody></table>
-  <p>The performance difference tracks the clock-speed ratio almost perfectly. The calculations are performed on the microcontroller, and the reported time excludes serial communications and graphical display updates. I'll be able to compare this same benchmark as the calculator moves to other processors.</p>
+  <p>The 7.3728 MHz and 18.432 MHz bare-metal results closely follow the clock-speed ratio. At 16 MHz, the bare-metal board and Arduino Nano are nearly tied on the calculation itself. All of these timings measure the same integer spigot algorithm running on the microcontroller; they exclude serial communications and graphical display updates. Serial speed is a separate test.</p>
   <figure class="article-figure benchmark-photo"><img src="assets/pi-benchmark.webp" width="610" height="299" alt="Easy as Pi benchmark showing 50 decimal places of Pi calculated in 384190.53 microseconds at 7.3728 MHz, with up to 382 bytes of workspace" loading="lazy"><figcaption>Fifty verified decimal places in 384.19053 milliseconds, using up to 382 bytes of workspace.</figcaption></figure>
 
   <h2>Pushing the Communications Speed</h2>
   <p>I increased the ATmega168 serial speed from 115,200 to 230,400 and 460,800 baud, and then decided to try <strong>921,600 baud</strong>. The first connection succeeded, but the initial JSON date/time exchange failed. The likely problem was that incoming data was arriving faster than the program could process it, overflowing the 64-byte serial receive buffer.</p>
   <p>I increased the receive buffer to 128 bytes, without changing the processor clock or JSON parser, and tested again. <strong>It worked.</strong> My little ATmega168, running at only 7.3728 MHz, now communicates successfully with the JAC console at 921,600 baud. The calculator screen paints noticeably faster, too.</p>
   <p>The <strong>7.3728 MHz crystal</strong> wasn't chosen arbitrarily. It is a UART-friendly frequency: with the AVR's double-speed UART mode, 115,200, 230,400, 460,800 and 921,600 baud all have <strong>zero theoretical divider error</strong>. At 921,600 baud, the processor clock allows only eight cycles per serial bit, or 80 cycles per complete 8-N-1 character. The theoretical serial throughput is 92,160 bytes per second, though actual application throughput is lower.</p>
-  <p>Next I plan to try the 18.432 MHz crystal on this same ATmega168. That's 2.5 times the present clock, but everything described here was accomplished at 7.3728 MHz.</p>
+  <p>These ATmega168 results were achieved at 7.3728 MHz. The next experiment took me back to the larger ATmega328P, where I found another opportunity to push the communications speed.</p>
+
+  <h2>Bare Metal Strikes Again</h2>
+  <p>After getting the calculator running on an Arduino Nano at <strong>1,000,000 baud</strong>, I tried <strong>2,000,000 baud</strong>. The Nano has an ATmega328P running at 16 MHz, but two million wasn't working. I tested Arduino serial receive buffers of 64, 128, and 256 bytes at 2,000,000 baud. None worked, so I restored the original 64-byte configuration and returned to 1,000,000 baud.</p>
+  <p>Then I had another idea. My bare-metal ATmega328P board had an 18.432 MHz crystal. I replaced it with a <strong>16 MHz crystal</strong>, matching the Nano's processor and clock speed, and rebuilt the calculator for two million baud. I didn't change a single line of application or library source code. <strong>It worked!</strong> The calculator painted its screens, performed calculations, and communicated successfully with JAC at <strong>2,000,000 baud</strong>.</p>
+  <table class="results"><thead><tr><th>16 MHz ATmega328P</th><th>Bare metal</th><th>Arduino Nano</th></tr></thead><tbody>
+    <tr><td>Highest working serial rate in these tests</td><td>2,000,000 baud</td><td>1,000,000 baud</td></tr>
+    <tr><td>UART receive buffers tested at 2,000,000 baud</td><td>128 bytes (worked)</td><td>64, 128, and 256 bytes (none worked)</td></tr>
+    <tr><td>50-place Pi benchmark</td><td>177.035 ms</td><td>178.100 ms</td></tr>
+  </tbody></table>
+  <p>At two million baud, a 16 MHz processor gets just <strong>80 clock cycles per complete 8-N-1 character</strong>. That's not much time to service a receive interrupt and carry on with the application. The bare-metal build uses a compact JSON representation, software floating point, link-time optimization, and a 128-byte UART receive buffer. Both versions use the same integer Pi algorithm, and their calculation times are almost identical.</p>
+  <p>I haven't isolated exactly why the Arduino configuration couldn't sustain this exchange, and I haven't performed formal sustained-throughput testing on the bare-metal board. But the two-million-baud link was exercised successfully with the working calculator. That is a satisfying result from a little eight-bit processor—and another point for the bare-metal believers.</p>
 
   <h2>From JAC 0.1 to JAC 1.0</h2>
   <p>JAC began back in 2013 as an experiment: could a little microcontroller create and control a useful graphical interface without having to run a graphical system itself? The <a href="../jac/jac.html">original JAC project and 2013 demonstration</a> are still available in this repository.</p>
@@ -76,7 +89,7 @@
 
   <h2>A Milestone for JAC 1.0</h2>
   <p>The calculator marks an important milestone in the development of JAC 1.0: a substantial, interactive application that brings together the new console and embedded client library.</p>
-  <p><strong>JAC 1.0 remains under active development and has not yet been publicly released.</strong> There is more testing and work ahead, with plans to bring the calculator and its benchmark to Arduino, Raspberry Pi, desktop Linux and other platforms, and eventually to develop an Android console. But this is a significant step toward the first release.</p>
+  <p><strong>JAC 1.0 remains under active development and has not yet been publicly released.</strong> There is more testing and work ahead, with plans to expand testing on Arduino, Raspberry Pi, desktop Linux and other platforms, and eventually to develop an Android console. But this is a significant step toward the first release.</p>
   <p>More than half a century after buying that Sears calculator, I'm still finding new ways to entertain myself with numbers and computers.</p>
   <p><strong>Some things never change.</strong></p>
 
