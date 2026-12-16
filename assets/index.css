@@ -86,3 +86,9 @@ body {
     object-fit: contain;
     filter: brightness(1.00);
 }
+
+/* Champagne Bottle thumbnail */
+.thumbnail-link[href="champagne-bottle/champagne-bottle.html"] img {
+    object-fit: contain;
+    filter: brightness(1.00);
+}
