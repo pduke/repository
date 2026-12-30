@@ -5,3 +5,10 @@ body {
   /* The first size fills the dark gradient; the second preserves the whole image. */
   background-size: 100% 100%, contain;
 }
+
+/* Fill the background on mobile screens. */
+@media (max-width: 700px) {
+    body {
+        background-size: 100% 100%, cover;
+    }
+}
