@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Paul Duke">
+  <meta name="description" content="Paul Duke's story of bringing the Link Instruments MSO-19.2 oscilloscope and logic analyzer to Linux with AI-assisted development.">
+  <title>An Old Oscilloscope Gets a Second Life on Linux — Paul Duke</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="assets/mso19.css">
+</head>
+<body>
+<main class="mso19-article">
+  <p><a href="../index.html">&larr; Back to Repository</a></p>
+  <article>
+    <header>
+      <h1>An Old Oscilloscope Gets a Second Life on Linux</h1>
+      <p class="byline"><strong>Paul Duke</strong> — December 29, 2026</p>
+    </header>
+
+    <p>On Christmas Eve, I came across my old Link Instruments MSO-19.2 oscilloscope and sighed.</p>
+
+    <p>I switched to Linux more than ten years ago, but I kept an old Windows 7 laptop around just so I could use my oscilloscope. Every time I needed it, I had to clear enough space on my electronics bench for both my project and the laptop. Eventually, the scope only came out when there was no other way to get the job done. Then it didn't come out at all.</p>
+
+    <p>Several years went by. I thought about selling it on eBay a few times but never got around to it. I'm sure glad I didn't.</p>
+
+    <p>As I looked at it that Christmas Eve, I got to thinking. AI had done an impressive job writing code for my JAC project, and I wondered if my new software development tool could whip out a Linux application for the MSO-19.2 in a matter of hours.</p>
+
+    <p>Well, no. But in a matter of days? <strong>Yes!</strong></p>
+
+    <p>The Linux version doesn't have every feature of the original Windows software. Quite frankly, I never used many of those features anyway, so I didn't spend time implementing them. All the important stuff is there, including the oscilloscope, logic analyzer, measurement cursors, autosetup, and SPI and I²C decoding.</p>
+
+    <figure class="article-figure">
+      <a href="assets/scope.webp"><img src="assets/scope.webp" alt="The actual MSO-19.2 for Linux application displaying a triangle waveform and digital logic channels" width="1920" height="1048"></a>
+      <figcaption>MSO-19.2 for Linux running on my workbench PC. Click the image for a full-size view.</figcaption>
+    </figure>
+
+    <p>It's a native Linux application written in C with GTK4. It runs on my Intel desktop and even on my Raspberry Pi 4.</p>
+
+    <p>Best of all, it runs considerably better on my Linux desktop than the original software did on that creaky old Windows laptop. It's a pleasure to use the MSO-19.2 again, and I'm tickled to have it back on my electronics bench.</p>
+
+    <p>Out of curiosity, I looked on eBay and found two of these instruments listed for around $170 apiece — an MSO-19.2 like mine and an MSO-19.3. Who knows? Now that the MSO-19.2 has a Linux application, it might even go up in value!</p>
+
+    <p>I've made the software freely available under the MIT license, with Debian packages for 64-bit Intel/AMD and ARM64 systems, in the hope that other MSO-19.2 owners might dust off their instruments and put them back to work, too. I've only tested the MSO-19.2; compatibility with other hardware revisions, including the MSO-19.3, has not been verified.</p>
+
+    <h2>The Project</h2>
+    <ul>
+      <li><a href="https://pduke.github.io/mso19/">MSO-19.2 for Linux — Project website and downloads</a></li>
+      <li><a href="https://github.com/pduke/mso19">Source code and documentation on GitHub</a></li>
+    </ul>
+  </article>
+  <footer>Paul Duke &mdash; December 2026</footer>
+</main>
+</body>
+</html>

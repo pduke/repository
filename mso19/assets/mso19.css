@@ -1,0 +1,15 @@
+/* MSO-19.2 article — uses repository shared style.css.
+   Adjust background dimming here (0 = original, 1 = fully obscured). */
+body {
+    --background-image: url('../mso19/assets/mso19.webp');
+    --background-dim: 0.80;
+}
+
+main.mso19-article {
+    max-width: 900px;
+}
+
+.mso19-article .article-figure img {
+    object-fit: contain;
+    border-radius: 6px;
+}

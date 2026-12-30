@@ -92,3 +92,9 @@ body {
     object-fit: contain;
     filter: brightness(1.00);
 }
+
+/* MSO-19.2 thumbnail — tweak brightness here. */
+.thumbnail-link[href="mso19/mso19.html"] img {
+    object-position: center center;
+    filter: brightness(1.00);
+}
