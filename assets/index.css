@@ -98,3 +98,31 @@ body {
     object-position: center center;
     filter: brightness(1.00);
 }
+
+/* New Year 2027 greeting — centered below the repository header. */
+.new-year-greeting {
+    margin: 1.5rem auto;
+    text-align: center;
+}
+.new-year-greeting figcaption {
+    text-wrap: balance;
+    margin: 0.85em auto 0;
+    max-width: 90%;
+    color: #b4edf2;
+    font-size: 1.1em;
+    line-height: 1.5;
+}
+.new-year-card {
+    display: block;
+    width: 60%;
+    margin: 0 auto;
+}
+.new-year-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: brightness(1.00);
+}
+@media (max-width: 700px) {
+    .new-year-card { width: 90%; }
+}
